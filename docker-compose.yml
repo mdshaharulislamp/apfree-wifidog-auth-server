@@ -1,0 +1,9 @@
+services:
+  portal:
+    build: .
+    # Host networking keeps the router source address, which access control needs.
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
