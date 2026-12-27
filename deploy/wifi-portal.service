@@ -1,0 +1,30 @@
+[Unit]
+Description=WiFi captive portal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=wifiportal
+WorkingDirectory=/opt/wifi-portal
+EnvironmentFile=/etc/wifi-portal.env
+Environment=PORTAL_DB=/var/lib/wifi-portal/portal.db
+Environment=LOG_DB=/var/lib/wifi-portal/logs.db
+Environment=TRACE_LOG=/var/lib/wifi-portal/trace.log
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/wifi-portal/.venv/bin/python /opt/wifi-portal/portal.py
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+/var/lib/wifi-portal/trace.log {
+    su wifiportal wifiportal
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+}
