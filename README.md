@@ -63,7 +63,7 @@ Environment variables: `ADMIN_PASS` (required), `ADMIN_USER`, `HOST`, `PORT`, `P
 - The server uses plain HTTP and Flask's built-in server. It suits pilots and small sites. Add HTTPS or use a trusted network for admin access before wider use.
 - MAC cloning of an already connected device cannot be detected by the portal.
 - Users behind the same NAT address as a router cannot be told apart from hotspot users.
-- API keys are stored unencrypted in the database. Never commit `*.db`, `*.log` or `.env`.
+- API keys are stored unencrypted in the database.
 
 ## Tests
 ```sh
