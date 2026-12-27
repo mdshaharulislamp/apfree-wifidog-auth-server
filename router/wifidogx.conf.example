@@ -1,0 +1,13 @@
+AuthServer {
+    Hostname YOUR_SERVER_IP
+    HTTPPort 80
+    Path /v1/
+    LoginScriptPathFragment login.html
+    PortalScriptPathFragment auth-successful
+    MsgScriptPathFragment auth-fail
+    PingScriptPathFragment ping
+    AuthScriptPathFragment auth
+}
+
+CheckInterval 60
+ClientTimeout 5
