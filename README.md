@@ -18,7 +18,7 @@ A captive portal server for routers and access points running **ApFree WiFiDog**
 ## Install
 
 ```sh
-git clone https://github.com/YOUR_USERNAME/wifi-captive-portal.git
+git clone https://github.com/mdshaharulislamp/wifi-captive-portal.git
 cd wifi-captive-portal
 sudo ./install.sh
 ```
